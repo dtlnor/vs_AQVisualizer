@@ -238,6 +238,6 @@ def wrapper(clip: vs.VideoNode, aq_mode: int = 1, diff: int = 0, show_fin_delta_
     clip2 = core.std.SetFrameProp(clip2, prop="_stats", data = "") #Used to deliver qp stats if needed
     clip2 = core.std.SetFrameProp(clip2, prop="_vmin", floatval = vmin)
     clip2 = core.std.SetFrameProp(clip2, prop="_vmax", floatval = vmax)
-    rgb_clip = core.std.ModifyFrame(clip2, [clip, clip2], fill_frame)
+    rgb_clip = core.std.FrameEval(clip2,lambda n:core.std.ModifyFrame(clip2,[clip, clip2],fill_frame))
     clip_out = mvf.ToYUV(rgb_clip, full=True, css=css, matrix=matrix, depth=clip.format.bits_per_sample)
     return clip_out
